@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# TruthLens - Project Specific
+
+# Dataset files
+data/raw/
+data/processed/
+
+# Trained ML models (large files)
+models/*.pkl
+models/*.joblib
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
