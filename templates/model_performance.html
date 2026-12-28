@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TruthLens | Model Performance</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Truth<span>Lens.</span></div>
+        <a href="/" class="nav-tag">← Back to Analyzer</a>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="badge">✦ MACHINE LEARNING EVALUATION</div>
+
+            <h1>Model <span>Performance.</span></h1>
+
+            <p>
+                Compare machine learning algorithms using
+                standard classification evaluation metrics.
+            </p>
+
+        </section>
+
+        {% if performance %}
+
+        <section class="analysis-card">
+
+            <div class="card-heading">Performance Comparison</div>
+
+            <div style="overflow-x:auto;">
+
+                <table class="performance-table">
+
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1 Score</th>
+                            <th>ROC-AUC</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in performance %}
+
+                        <tr>
+                            <td>{{ row['Model'] }}</td>
+                            <td>{{ "%.4f"|format(row['Accuracy']) }}</td>
+                            <td>{{ "%.4f"|format(row['Precision']) }}</td>
+                            <td>{{ "%.4f"|format(row['Recall']) }}</td>
+                            <td>{{ "%.4f"|format(row['F1 Score']) }}</td>
+                            <td>{{ "%.4f"|format(row['ROC-AUC']) }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="analysis-card" style="margin-top:25px;">
+
+            <div class="card-heading">Model Metrics Visualization</div>
+
+            <canvas id="performanceChart"></canvas>
+
+        </section>
+
+        {% else %}
+
+        <section class="analysis-card">
+            <h3>No model evaluation results found.</h3>
+            <p class="card-description">
+                Run the model comparison notebook first.
+            </p>
+        </section>
+
+        {% endif %}
+
+    </main>
+
+    {% if performance %}
+
+    <script>
+
+        const performanceData = {{ performance | tojson }};
+
+        new Chart(document.getElementById('performanceChart'), {
+
+            type: 'bar',
+
+            data: {
+
+                labels: performanceData.map(item => item.Model),
+
+                datasets: [
+
+                    {
+                        label: 'Accuracy',
+                        data: performanceData.map(item => item.Accuracy)
+                    },
+
+                    {
+                        label: 'Precision',
+                        data: performanceData.map(item => item.Precision)
+                    },
+
+                    {
+                        label: 'Recall',
+                        data: performanceData.map(item => item.Recall)
+                    },
+
+                    {
+                        label: 'F1 Score',
+                        data: performanceData.map(item => item['F1 Score'])
+                    },
+
+                    {
+                        label: 'ROC-AUC',
+                        data: performanceData.map(item => item['ROC-AUC'])
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                scales: {
+
+                    y: {
+                        beginAtZero: true,
+                        max: 1,
+                        ticks: {
+                            color: '#9aa8c2'
+                        }
+                    },
+
+                    x: {
+                        ticks: {
+                            color: '#9aa8c2'
+                        }
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+    {% endif %}
+
+    <footer class="footer">
+        TruthLens © 2026 | Machine Learning Evaluation
+    </footer>
+
+</body>
+
+</html>
